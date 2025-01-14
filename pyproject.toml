@@ -1,0 +1,11 @@
+[project]
+name = "sandplume"
+version = "0.1.0"
+description = "Semanas ISO, lunes de referencia y rejillas de mes"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["semana", "iso", "calendario", "fechas", "rejilla"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
