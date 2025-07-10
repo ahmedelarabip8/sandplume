@@ -12,3 +12,11 @@ def semana_iso(dia):
 def lunes_de(dia):
     """Devuelve el lunes de la semana en la que cae el dia."""
     return dia - timedelta(days=dia.weekday())
+
+
+def limites(anio, semana):
+    """Devuelve el lunes y el domingo de esa semana ISO."""
+    cuarto = date(anio, 1, 4)
+    lunes = (cuarto - timedelta(days=cuarto.weekday())
+             + timedelta(weeks=semana - 1))
+    return lunes, lunes + timedelta(days=6)
