@@ -16,6 +16,8 @@ def lunes_de(dia):
 
 def limites(anio, semana):
     """Devuelve el lunes y el domingo de esa semana ISO."""
+    if not 1 <= semana <= 53:
+        raise ValueError("semana debe estar entre 1 y 53")
     cuarto = date(anio, 1, 4)
     lunes = (cuarto - timedelta(days=cuarto.weekday())
              + timedelta(weeks=semana - 1))
