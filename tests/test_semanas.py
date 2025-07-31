@@ -33,3 +33,10 @@ def test_limites():
 def test_limites_cuadra_con_semana_iso():
     lunes, domingo = limites(2024, 11)
     assert semana_iso(lunes) == semana_iso(domingo) == (2024, 11)
+
+
+def test_limites_semana_invalida():
+    with pytest.raises(ValueError):
+        limites(2024, 0)
+    with pytest.raises(ValueError):
+        limites(2024, 54)
