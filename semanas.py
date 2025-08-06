@@ -1,3 +1,5 @@
+"""Semanas ISO y rejillas de calendario sin sorpresas."""
+
 from datetime import date, timedelta
 
 
