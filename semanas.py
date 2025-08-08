@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 
-__all__ = ["limites", "lunes_de", "semana_iso"]
+__all__ = ["limites", "lunes_de", "rejilla", "semana_iso"]
 
 
 def semana_iso(dia: date) -> tuple[int, int]:
@@ -28,3 +28,14 @@ def limites(anio: int, semana: int) -> tuple[date, date]:
     lunes = (cuarto - timedelta(days=cuarto.weekday())
              + timedelta(weeks=semana - 1))
     return lunes, lunes + timedelta(days=6)
+
+
+def rejilla(anio, mes):
+    """Devuelve las semanas del mes como listas de siete fechas."""
+    primero = date(anio, mes, 1)
+    ultimo = date(anio + (mes == 12), mes % 12 + 1, 1) - timedelta(days=1)
+    dia, filas = lunes_de(primero), []
+    while dia <= ultimo:
+        filas.append([dia + timedelta(days=i) for i in range(7)])
+        dia += timedelta(weeks=1)
+    return filas
