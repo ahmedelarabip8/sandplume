@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from semanas import limites, lunes_de, semana_iso
+from semanas import limites, lunes_de, rejilla, semana_iso
 
 
 def test_semana_iso():
@@ -40,3 +40,16 @@ def test_limites_semana_invalida():
         limites(2024, 0)
     with pytest.raises(ValueError):
         limites(2024, 54)
+
+
+def test_rejilla():
+    filas = rejilla(2024, 3)
+    assert len(filas) == 5
+    assert filas[0][0] == date(2024, 2, 26)
+
+
+def test_rejilla_cubre_el_mes():
+    filas = rejilla(2024, 12)
+    dias = [d for fila in filas for d in fila]
+    assert date(2024, 12, 1) in dias and date(2024, 12, 31) in dias
+    assert all(len(fila) == 7 for fila in filas)
