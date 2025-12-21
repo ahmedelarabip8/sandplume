@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 
-__all__ = ["limites", "lunes_de", "rejilla", "semana_iso"]
+__all__ = ["cuantas", "limites", "lunes_de", "rejilla", "semana_iso"]
 
 
 def semana_iso(dia: date) -> tuple[int, int]:
@@ -39,3 +39,8 @@ def rejilla(anio, mes):
         filas.append([dia + timedelta(days=i) for i in range(7)])
         dia += timedelta(weeks=1)
     return filas
+
+
+def cuantas(anio):
+    """Dice cuantas semanas ISO tiene el ano, 52 o 53."""
+    return date(anio, 12, 28).isocalendar()[1]
