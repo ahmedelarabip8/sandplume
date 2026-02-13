@@ -30,7 +30,7 @@ def limites(anio: int, semana: int) -> tuple[date, date]:
     return lunes, lunes + timedelta(days=6)
 
 
-def rejilla(anio, mes):
+def rejilla(anio: int, mes: int) -> list[list[date]]:
     """Devuelve las semanas del mes como listas de siete fechas."""
     primero = date(anio, mes, 1)
     ultimo = date(anio + (mes == 12), mes % 12 + 1, 1) - timedelta(days=1)
@@ -41,6 +41,6 @@ def rejilla(anio, mes):
     return filas
 
 
-def cuantas(anio):
+def cuantas(anio: int) -> int:
     """Dice cuantas semanas ISO tiene el ano, 52 o 53."""
     return date(anio, 12, 28).isocalendar()[1]
