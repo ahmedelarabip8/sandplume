@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from semanas import limites, lunes_de, rejilla, semana_iso
+from semanas import cuantas, limites, lunes_de, rejilla, semana_iso
 
 
 def test_semana_iso():
@@ -53,3 +53,12 @@ def test_rejilla_cubre_el_mes():
     dias = [d for fila in filas for d in fila]
     assert date(2024, 12, 1) in dias and date(2024, 12, 31) in dias
     assert all(len(fila) == 7 for fila in filas)
+
+
+def test_cuantas():
+    assert cuantas(2020) == 53
+    assert cuantas(2024) == 52
+
+
+def test_cuantas_solo_da_52_o_53():
+    assert {cuantas(a) for a in range(2000, 2040)} == {52, 53}
