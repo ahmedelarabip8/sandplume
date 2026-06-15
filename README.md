@@ -1,5 +1,7 @@
 # sandplume
 
+![tests](https://github.com/ahmedelarabip8/sandplume/actions/workflows/tests.yml/badge.svg)
+
 Semanas ISO, lunes de referencia y rejillas de mes.
 
 ## Uso
