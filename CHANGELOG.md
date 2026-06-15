@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- rejilla(): las semanas del mes como listas de siete fechas
+- cuantas(): cuantas semanas ISO tiene el ano, 52 o 53
+- Los tests corren en GitHub Actions
+
 ## 0.2.0
 
 - limites(): el lunes y el domingo de esa semana ISO
